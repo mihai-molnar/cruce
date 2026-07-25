@@ -46,6 +46,8 @@ export interface GameState {
   readonly lastTrick: { plays: PlayedCard[]; winner: Seat } | null;
   readonly tricksWon: Record<TeamId, number>;
   readonly declaredCruci: Suit[];
+  /** Every card played so far this deal, for reading the table. */
+  readonly played: Card[];
   readonly handPoints: Record<TeamId, number>;
   readonly score: Record<TeamId, number>;
   readonly handResult: HandResult | null;
@@ -103,6 +105,7 @@ export function newGame(rng: Rng = Math.random): GameState {
     lastTrick: null,
     tricksWon: { ns: 0, ve: 0 },
     declaredCruci: [],
+    played: [],
     handPoints: { ns: 0, ve: 0 },
     score: { ns: 0, ve: 0 },
     handResult: null,
@@ -131,6 +134,7 @@ function startHand(state: GameState, rng: Rng, log: LogEntry[]): GameState {
     lastTrick: null,
     tricksWon: { ns: 0, ve: 0 },
     declaredCruci: [],
+    played: [],
     handPoints: { ns: 0, ve: 0 },
     handResult: null,
     log,
@@ -277,6 +281,7 @@ function applyPlay(state: GameState, seat: Seat, card: Card, declareCruce: boole
     ...state,
     hands,
     trick,
+    played: [...state.played, card],
     handPoints,
     declaredCruci,
     log,
