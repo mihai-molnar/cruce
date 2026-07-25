@@ -1,5 +1,7 @@
 # Cruce
 
+**[Joacă aici →](https://mihai-molnar.github.io/cruce/)**
+
 The Romanian trick-taking card game, played against three computer seats.
 You are **Sud**; **Nord** is your partner across the cross, **Vest** and **Est**
 are the opposition.
