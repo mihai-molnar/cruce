@@ -418,6 +418,17 @@ body {
   animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 
+@keyframes rise {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
 @keyframes pop {
   from {
     transform: translateX(-50%) scale(0.7);
@@ -612,6 +623,54 @@ body {
   color: #b9a582;
 }
 
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+}
+
+.legend li {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr auto;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.11rem 0;
+}
+
+.legend li + li {
+  border-top: 1px solid rgba(215, 171, 92, 0.08);
+}
+
+.legend b {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: #f0dcb3;
+  text-align: center;
+}
+
+.legend span {
+  color: #9b8a6e;
+}
+
+.legend i {
+  font-style: normal;
+  color: #e5d4b0;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend__note {
+  margin: 0.55rem 0 0;
+  font-size: 0.76rem;
+  text-align: center;
+  color: var(--gold);
+}
+
+.legend__note em {
+  font-style: normal;
+  color: #9b8a6e;
+}
+
 .contract {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -691,7 +750,7 @@ body {
   background: linear-gradient(170deg, #3a2214, #241409);
   border: 1px solid var(--gold);
   box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.6);
-  animation: pop 0.3s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  animation: rise 0.3s cubic-bezier(0.2, 1.3, 0.4, 1) both;
 }
 
 .dialog h2 {
@@ -746,6 +805,7 @@ body {
   }
 
   .rail__title,
+  .panel--legend,
   .panel--log {
     display: none;
   }
