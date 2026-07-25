@@ -31,7 +31,7 @@ export function estimateTake(hand: readonly Card[], atu: Suit): number {
 }
 
 export function chooseAtu(hand: readonly Card[]): Suit {
-  let best = SUITS[0];
+  let best: Suit = SUITS[0];
   let bestEstimate = -Infinity;
   for (const suit of SUITS) {
     const estimate = estimateTake(hand, suit);

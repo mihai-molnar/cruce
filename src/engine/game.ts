@@ -1,7 +1,7 @@
 /** The Cruce state machine: one pure reducer over an immutable game state. */
 
 import type { Card, Suit } from './cards';
-import { buildDeck, cardId, sameCard, shuffle, totalValue } from './cards';
+import { SUIT_NAMES, buildDeck, cardId, sameCard, shuffle, totalValue } from './cards';
 import {
   MAX_BID,
   MIN_BID,
@@ -239,7 +239,7 @@ function applyAtu(state: GameState, suit: Suit): GameState {
     atu: suit,
     turn: declarer,
     trickLeader: declarer,
-    log: note(state.log, { text: `a ales atu ${suit}`, seat: declarer, kind: 'atu' }),
+    log: note(state.log, { text: `a ales atu ${SUIT_NAMES[suit]}`, seat: declarer, kind: 'atu' }),
   };
 }
 
@@ -267,7 +267,7 @@ function applyPlay(state: GameState, seat: Seat, card: Card, declareCruce: boole
     const value = cruceValue(card.suit, state.atu);
     handPoints = { ...handPoints, [team]: handPoints[team] + value };
     declaredCruci = [...declaredCruci, card.suit];
-    log = note(log, { text: `cruce în ${card.suit} (+${value})`, seat, kind: 'cruce' });
+    log = note(log, { text: `cruce în ${SUIT_NAMES[card.suit]} (+${value})`, seat, kind: 'cruce' });
   }
 
   const hands = {

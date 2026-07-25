@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cruce</title>
+  </head>
+  <body>
+    <div id="app">
+      <main class="table" id="table">
+        <div class="seat seat--nord" id="seat-nord">
+          <div class="seat__label"><span class="seat__name">Nord</span></div>
+          <div class="seat__cards" id="cards-nord"></div>
+          <div class="bubble" id="bubble-nord"></div>
+        </div>
+
+        <div class="seat seat--vest" id="seat-vest">
+          <div class="seat__label"><span class="seat__name">Vest</span></div>
+          <div class="seat__cards" id="cards-vest"></div>
+          <div class="bubble" id="bubble-vest"></div>
+        </div>
+
+        <div class="seat seat--est" id="seat-est">
+          <div class="seat__label"><span class="seat__name">Est</span></div>
+          <div class="seat__cards" id="cards-est"></div>
+          <div class="bubble" id="bubble-est"></div>
+        </div>
+
+        <div class="felt">
+          <div class="trick" id="trick"></div>
+          <div class="announce" id="announce"></div>
+        </div>
+
+        <div class="seat seat--sud" id="seat-sud">
+          <div class="bubble" id="bubble-sud"></div>
+          <div class="hand" id="hand"></div>
+          <div class="seat__label"><span class="seat__name">Tu</span></div>
+        </div>
+
+        <div class="actions" id="actions"></div>
+      </main>
+
+      <aside class="rail">
+        <h1 class="rail__title">Cruce</h1>
+
+        <div class="scoreboard">
+          <div class="scoreboard__team">
+            <span class="scoreboard__name">Noi</span>
+            <span class="scoreboard__value" id="score-ns">0</span>
+          </div>
+          <div class="scoreboard__team scoreboard__team--them">
+            <span class="scoreboard__name">Ei</span>
+            <span class="scoreboard__value" id="score-ve">0</span>
+          </div>
+          <p class="scoreboard__goal">Primul la 11</p>
+        </div>
+
+        <div class="panel" id="contract-panel">
+          <h2 class="panel__title">Mâna curentă</h2>
+          <dl class="contract">
+            <dt>Contract</dt>
+            <dd id="contract-bid">—</dd>
+            <dt>Atu</dt>
+            <dd id="contract-atu">—</dd>
+            <dt>Puncte noi</dt>
+            <dd id="points-ns">0</dd>
+            <dt>Puncte ei</dt>
+            <dd id="points-ve">0</dd>
+          </dl>
+        </div>
+
+        <div class="panel panel--log">
+          <h2 class="panel__title">Jurnal</h2>
+          <ul class="log" id="log"></ul>
+        </div>
+      </aside>
+
+      <div class="overlay" id="overlay" hidden></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
